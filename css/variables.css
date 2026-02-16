@@ -1,0 +1,21 @@
+:root {
+  /* Luxe & Modern Palette */
+  --color-bg: #fffaf5; /* Warm Cream/Off-White */
+  --color-primary: #daa520; /* Goldenrod - Sharper & Deeper Gold */
+  --color-secondary: #1b4d3e; /* Deep Emerald */
+  --color-accent: #e6d7c3; /* Soft Sandy Beige */
+  --color-text-dark: #2d2d2d;
+  --color-text-light: #666666;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-heading: "Cinzel", serif; /* Elegant, premium */
+  --font-body: "Nunito", sans-serif; /* Highly readable, soft */
+
+  /* UI Variables */
+  --radius-primary: 15px; /* Slightly sharper for elegance */
+  --radius-circle: 50%;
+  --shadow-soft: 0 10px 30px rgba(218, 165, 32, 0.15); /* Gold-tinted shadow */
+  --shadow-hover: 0 15px 35px rgba(218, 165, 32, 0.3); /* Stronger gold glow */
+  --transition-bouncy: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Smoother, less bouncy */
+}

@@ -1,0 +1,87 @@
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-bouncy);
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.filter-btn {
+  padding: 10px 25px;
+  border-radius: 30px;
+  background: white;
+  border: 2px solid transparent;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: var(--transition-bouncy);
+  box-shadow: var(--shadow-soft);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Badges */
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: var(--color-secondary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  background: #e0f7fa;
+  color: #00838f;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Inputs */
+.input-field {
+  width: 100%;
+  padding: 15px;
+  border-radius: 15px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition-bouncy);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+}

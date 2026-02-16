@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>luxe_janelle | African Style with Joy</title>
+
+    <!-- Fonts - Playful & Readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JS Modules -->
+    <script defer src="js/data.js"></script>
+    <script defer src="js/state.js"></script>
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <a
+          href="#"
+          class="logo"
+          onclick="showHomeView()"
+          style="display: flex; align-items: center; gap: 10px"
+        >
+          <img
+            src="assets/logo.jpg"
+            alt="Luxe Janelle"
+            style="height: 50px; border-radius: 10px"
+          />
+          <span>luxe_janelle</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Shop</a></li>
+          <li><a href="shoes.html">Shoes</a></li>
+          <li><a href="bags.html">Bags</a></li>
+          <li><a href="#" onclick="filterProducts('New')">New In</a></li>
+          <li><a href="#" onclick="filterProducts('Sale')">Sale</a></li>
+          <li><a href="#" onclick="handleUserIconClick()">Profile</a></li>
+        </ul>
+
+        <div class="nav-icons">
+          <div class="icon-item" onclick="toggleSearchModal()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div class="icon-item" onclick="toggleWishlistModal()">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge" id="wishlist-count"></span>
+          </div>
+          <div class="icon-item" onclick="toggleCartModal()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="badge" id="cart-count"></span>
+          </div>
+          <!-- Profile icon kept for mobile/visual balance, linked to same action -->
+          <div class="icon-item" onclick="handleUserIconClick()">
+            <i class="fa-regular fa-user" id="user-icon"></i>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main View: Home/Shop -->
+    <div id="home-view">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-wrapper">
+            <div class="hero-content">
+              <span>✨ Discover The Collection</span>
+              <h1>Explore African <br />Dresses.</h1>
+              <p>
+                A curated blend of Ankara, Aso-Oke, and modern Afro-fusion
+                styles. Celebrate culture with every stitch.
+              </p>
+              <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+            </div>
+
+            <!-- New Hero Composition -->
+            <div class="hero-composition">
+              <!-- Use different placeholder images or the same one if limited -->
+              <img
+                src="assets/product-2.png"
+                alt="African Dress Back"
+                class="hero-img hero-img-1"
+              />
+              <img
+                src="assets/product-1.png"
+                alt="African Dress Front"
+                class="hero-img hero-img-2"
+              />
+              <img
+                src="assets/product-3.png"
+                alt="African Dress Side"
+                class="hero-img hero-img-3"
+              />
+              <div class="hero-blob"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop Section -->
+      <section id="shop" class="section">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 40px">
+            <h2>Find Your Fave</h2>
+          </div>
+
+          <div
+            class="shop-layout"
+            style="
+              display: grid;
+              grid-template-columns: 250px 1fr;
+              gap: 40px;
+              margin-top: 40px;
+            "
+          >
+            <!-- Sidebar -->
+            <aside class="shop-sidebar">
+              <h3
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  margin-bottom: 20px;
+                  color: var(--color-primary);
+                  font-size: 1.2rem;
+                "
+              >
+                Collections
+              </h3>
+              <ul class="sidebar-menu">
+                <li><a href="index.html">All Dresses</a></li>
+                <li><a href="shoes.html">Shoes</a></li>
+                <li><a href="bags.html" class="active">Bags</a></li>
+                <hr
+                  style="border: 0; border-top: 1px solid #eee; margin: 10px 0"
+                />
+                <li>
+                  <a href="#" onclick="filterProducts('New')">New Arrivals</a>
+                </li>
+                <li><a href="#" onclick="filterProducts('Sale')">Sale</a></li>
+                <li>
+                  <a href="#" onclick="filterProducts('Ankara')">Ankara</a>
+                </li>
+                <li><a href="#" onclick="filterProducts('Adire')">Adire</a></li>
+                <li>
+                  <a href="#" onclick="filterProducts('Afro-Fusion')"
+                    >Afro-Fusion</a
+                  >
+                </li>
+                <li><a href="#" onclick="filterProducts('Kente')">Kente</a></li>
+              </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="shop-main">
+              <div
+                class="section-header"
+                style="text-align: left; margin-bottom: 20px"
+              >
+                <h2 style="font-size: 2rem">Our Collection</h2>
+                <p style="color: #777">Handpicked styles just for you.</p>
+              </div>
+              <div class="product-grid" id="product-grid">
+                <!-- JS Injected -->
+              </div>
+            </main>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Profile Dashboard View (Hidden by default) -->
+    <div id="profile-view" class="hidden">
+      <div class="container" style="padding: 60px 20px">
+        <div class="profile-header">
+          <div class="profile-avatar">S</div>
+          <div class="profile-info">
+            <h2 id="profile-name">Hello, Sunshine!</h2>
+            <!-- User name will be dynamic in backend -->
+            <p>Member since 2024</p>
+          </div>
+          <button
+            class="btn btn-secondary"
+            onclick="handleLogout()"
+            style="padding: 8px 20px; font-size: 0.9rem"
+          >
+            Log Out
+          </button>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Recommendations -->
+          <div class="dashboard-card wide">
+            <h3>Picked For You 👗</h3>
+            <p style="color: #777; margin-bottom: 20px">
+              Based on your unique style preferences.
+            </p>
+            <div
+              class="product-grid"
+              id="recommendations-grid"
+              style="
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+              "
+            >
+              <!-- Recommendation Items -->
+            </div>
+          </div>
+
+          <!-- My Info -->
+          <div class="dashboard-card">
+            <h3>My Style Profile</h3>
+            <ul class="style-list">
+              <li><span>Fave Fabric:</span> Ankara</li>
+              <li><span>Size:</span> US 8 (M)</li>
+              <li><span>Color Palette:</span> Warm (Orange, Gold)</li>
+            </ul>
+            <button
+              class="btn btn-primary"
+              style="width: 100%; margin-top: 20px; font-size: 0.9rem"
+            >
+              Edit Preferences
+            </button>
+            <button
+              class="btn btn-secondary"
+              style="
+                width: 100%;
+                margin-top: 10px;
+                font-size: 0.9rem;
+                border: none;
+                background: #f9f9f9;
+              "
+            >
+              View Order History
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-col">
+          <a
+            href="#"
+            class="logo"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 15px;
+            "
+          >
+            <img
+              src="assets/logo.jpg"
+              alt="Luxe Janelle"
+              style="height: 60px; border-radius: 10px"
+            />
+            <span>luxe_janelle</span>
+          </a>
+          <p style="color: #666; font-size: 0.95rem; margin-bottom: 20px">
+            Celebrating African culture through contemporary design. Bold.
+            Beautiful. You.
+          </p>
+          <div class="social-icons">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-tiktok"></i>
+            <i class="fa-brands fa-pinterest"></i>
+            <i class="fa-brands fa-facebook"></i>
+          </div>
+        </div>
+
+        <!-- Col 2: Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showHomeView()">Shop All</a></li>
+            <li><a href="#" onclick="filterProducts('Shoes')">Shoes</a></li>
+            <li><a href="#" onclick="filterProducts('Bags')">Bags</a></li>
+            <li>
+              <a href="#" onclick="filterProducts('New')">New Arrivals</a>
+            </li>
+            <li><a href="#" onclick="filterProducts('Sale')">Sale</a></li>
+            <li><a href="#" onclick="toggleAccountModal()">My Account</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Newsletter -->
+        <div class="footer-col">
+          <h4>Join the Tribe 💌</h4>
+          <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px">
+            Get 10% off your first order and exclusive first looks!
+          </p>
+          <form onsubmit="handleNewsletter(event)" class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Your Email Address"
+              required
+              class="input-field"
+              style="margin-bottom: 10px"
+            />
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; border-radius: 15px"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      <div
+        style="
+          text-align: center;
+          padding-top: 40px;
+          margin-top: 40px;
+          border-top: 1px dashed #ddd;
+          color: #999;
+          font-size: 0.8rem;
+        "
+      >
+        &copy; 2026 luxe_janelle. Made with ❤️ in Africa.
+      </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+      <div class="modal-header">
+        <h3>Your Basket 🧺</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div
+        id="cart-items"
+        style="max-height: 300px; overflow-y: auto; margin-bottom: 20px"
+      >
+        <!-- Items -->
+      </div>
+      <div style="border-top: 2px dashed #eee; padding-top: 20px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-size: 1.2rem;
+          "
+        >
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary" style="width: 100%">
+          Checkout Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlist-modal">
+      <div class="modal-header">
+        <h3>Saved Faves 💖</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div id="wishlist-items" style="max-height: 300px; overflow-y: auto">
+        <!-- Items -->
+      </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal" id="account-modal">
+      <div class="modal-header">
+        <h3>Hello Beautiful! 👋</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <p style="margin-bottom: 20px; text-align: center">
+          Sign in to access your dashboard.
+        </p>
+        <form onsubmit="handleLogin(event)">
+          <input
+            type="email"
+            placeholder="Email Address"
+            required
+            class="input-field"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            required
+            class="input-field"
+          />
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Log In
+          </button>
+        </form>
+        <p style="margin-top: 15px; font-size: 0.9rem; text-align: center">
+          New here?
+          <a
+            href="#"
+            onclick="toggleAuthMode()"
+            style="color: var(--color-primary); font-weight: 700"
+            >Create Account</a
+          >
+        </p>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-form" class="hidden">
+        <p style="margin-bottom: 20px; text-align: center">
+          Create an account to join the fun!
+        </p>
+        <form onsubmit="handleSignup(event)">
+          <input
+            type="text"
+            placeholder="Full Name"
+            required
+            class="input-field"
+          />
+          <input
+            type="email"
+            placeholder="Email Address"
+            required
+            class="input-field"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            required
+            class="input-field"
+          />
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Create Account
+          </button>
+        </form>
+        <p style="margin-top: 15px; font-size: 0.9rem; text-align: center">
+          Already have an account?
+          <a
+            href="#"
+            onclick="toggleAuthMode()"
+            style="color: var(--color-primary); font-weight: 700"
+            >Log In</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal" id="search-modal">
+      <div class="modal-header">
+        <h3>Search</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="What are you looking for?"
+        class="input-field"
+        oninput="handleSearch(event)"
+      />
+      <div
+        id="search-results"
+        style="max-height: 300px; overflow-y: auto; margin-top: 15px"
+      >
+        <p style="text-align: center; color: #999; margin-top: 20px">
+          Start typing to find cute dresses...
+        </p>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal (Full Screen Overlay) -->
+    <div class="modal large-modal" id="product-modal">
+      <button class="close-btn abs-close" onclick="closeAllModals()">
+        &times;
+      </button>
+      <div class="product-detail-content">
+        <div class="product-gallery">
+          <div
+            class="main-image-container"
+            onmousemove="handleZoom(event)"
+            onmouseleave="resetZoom(event)"
+          >
+            <img id="detail-image" src="" alt="Detail View" />
+          </div>
+          <div class="thumbnail-strip">
+            <!-- thumbnails injected via JS -->
+          </div>
+        </div>
+        <div class="product-info-panel">
+          <div class="product-header">
+            <span class="tag" id="detail-tag">New</span>
+            <h2 id="detail-name">Product Name</h2>
+            <p class="price" id="detail-price">$0.00</p>
+          </div>
+          <p id="detail-desc" style="color: #666; margin-bottom: 20px">
+            Hand-crafted with verified sustainable fabrics. This piece features
+            elaborate stitching and a fit that celebrates every curve.
+          </p>
+
+          <div class="options-grid">
+            <div>
+              <label>Size</label>
+              <select class="input-field" style="margin: 0">
+                <option>XS</option>
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select>
+            </div>
+            <div>
+              <label>Color</label>
+              <div style="display: flex; gap: 10px; margin-top: 10px">
+                <div class="color-swatch" style="background: gold"></div>
+                <div class="color-swatch" style="background: coral"></div>
+                <div class="color-swatch" style="background: #50c878"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button
+              class="btn btn-primary text-center"
+              onclick="addToCartFromDetail()"
+              style="flex: 1"
+            >
+              Add to Basket
+            </button>
+            <button
+              class="action-btn"
+              onclick="toggleWishlistFromDetail()"
+              id="detail-wishlist-btn"
+            >
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+  </body>
+</html>
