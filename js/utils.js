@@ -1,5 +1,7 @@
 // Utility Functions
 function showToast(message) {
+  if (!toastContainer) return;
+
   const toast = document.createElement("div");
   toast.className = "toast";
   toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color:var(--color-secondary)"></i> ${message}`;
@@ -10,7 +12,7 @@ function showToast(message) {
 function handleNewsletter(e) {
   e.preventDefault();
   const email = e.target.querySelector("input").value;
-  showToast(`Welcome to the tribe, ${email}! 💌`);
+  showToast(`Welcome to the tribe, ${email}!`);
   e.target.reset();
 }
 
@@ -20,6 +22,8 @@ function closeAllModals() {
     wishlistModal,
     accountModal,
     searchModal,
+    assistantModal,
+    supportModal,
     productModal,
     overlay,
   ].forEach((el) => {
@@ -64,6 +68,51 @@ function toggleSearchModal() {
   }
 }
 
+function toggleAIShoppingAssistant() {
+  const isActive = assistantModal?.classList.contains("active");
+  closeAllModals();
+  if (!isActive && assistantModal) {
+    assistantModal.classList.add("active");
+    overlay.classList.add("active");
+    setTimeout(() => document.getElementById("assistant-input")?.focus(), 100);
+  }
+}
+
+function buildWhatsAppLink(message = "Hello, I need help with my order.") {
+  const encodedMessage = encodeURIComponent(message);
+  return `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+}
+
+function openWhatsAppChat(message = "Hello, I need help with my order.") {
+  window.open(buildWhatsAppLink(message), "_blank", "noopener,noreferrer");
+}
+
+function toggleSupportModal() {
+  const isActive = supportModal?.classList.contains("active");
+  closeAllModals();
+  if (!isActive && supportModal) {
+    supportModal.classList.add("active");
+    overlay.classList.add("active");
+  }
+}
+
+function handleSupportRequest(event) {
+  event.preventDefault();
+  const name = event.target.querySelector('input[type="text"]')?.value?.trim();
+  const email = event.target.querySelector('input[type="email"]')?.value?.trim();
+  const message = event.target.querySelector("textarea")?.value?.trim();
+
+  if (!message) {
+    showToast("Tell us what you need help with.");
+    return;
+  }
+
+  const summary = `Support request from ${name || "customer"}${email ? ` (${email})` : ""}: ${message}`;
+  showToast("Support request captured. Continue on WhatsApp for a faster reply.");
+  openWhatsAppChat(summary);
+  event.target.reset();
+}
+
 function toggleProductModal() {
   productModal.classList.add("active");
   overlay.classList.add("active");
@@ -75,7 +124,6 @@ function toggleFaq(button) {
   const answer = item.querySelector(".faq-answer");
   const isActive = item.classList.contains("active");
 
-  // Close all other FAQs
   document.querySelectorAll(".faq-item").forEach((otherItem) => {
     if (otherItem !== item) {
       otherItem.classList.remove("active");
@@ -83,7 +131,6 @@ function toggleFaq(button) {
     }
   });
 
-  // Toggle current
   if (isActive) {
     item.classList.remove("active");
     answer.style.maxHeight = null;

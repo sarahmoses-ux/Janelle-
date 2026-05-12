@@ -1,4 +1,5 @@
 // Main App Logic (Router & UI)
+let hasInitialized = false;
 
 // Views
 function showHomeView() {
@@ -11,6 +12,7 @@ function showProfileView() {
   homeView.classList.add("hidden");
   profileView.classList.remove("hidden");
   renderRecommendations();
+  syncUserUI();
   window.scrollTo(0, 0);
 }
 
@@ -37,18 +39,21 @@ function renderProducts(filter = "all") {
   } else if (filter === "New") {
     filtered = products.filter((p) => p.tag === "New" || p.tag === "Trending");
     if (document.getElementById("shop")) showHomeView();
-    if (document.getElementById("shop"))
+    if (document.getElementById("shop")) {
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
   } else if (filter === "Sale") {
     filtered = products.filter((p) => p.tag === "Sale");
     if (document.getElementById("shop")) showHomeView();
-    if (document.getElementById("shop"))
+    if (document.getElementById("shop")) {
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
   } else {
     filtered = products.filter((p) => p.category === filter);
     if (document.getElementById("shop")) showHomeView();
-    if (document.getElementById("shop"))
+    if (document.getElementById("shop")) {
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   if (productGrid) {
@@ -63,10 +68,96 @@ function renderProducts(filter = "all") {
 }
 
 function renderRecommendations() {
-  const recs = products.slice(0, 3);
+  if (!recommendationsGrid) return;
+
+  const preferred = products.filter(
+    (product) => product.category === styleProfile.fabric,
+  );
+  const recs = (preferred.length ? preferred : products).slice(0, 3);
   recommendationsGrid.innerHTML = recs
     .map((product) => createProductCardHTML(product))
     .join("");
+}
+
+function renderFeaturedProducts() {
+  if (!featuredGrid) return;
+
+  const featured = products.filter((product) =>
+    ["Best Seller", "Premium", "Exclusive", "Luxe"].includes(product.tag),
+  );
+
+  featuredGrid.innerHTML = featured
+    .slice(0, 4)
+    .map((product) => createProductCardHTML(product))
+    .join("");
+}
+
+function renderArrivalProducts() {
+  if (!arrivalsGrid) return;
+
+  const arrivals = products.filter((product) =>
+    ["New", "Trending", "Summer", "Wedding"].includes(product.tag),
+  );
+
+  arrivalsGrid.innerHTML = arrivals
+    .slice(0, 6)
+    .map((product) => createProductCardHTML(product))
+    .join("");
+}
+
+function renderAccessoryProducts() {
+  if (!accessoryGrid) return;
+
+  const accessories = products.filter((product) =>
+    ["Shoes", "Bags"].includes(product.category),
+  );
+
+  accessoryGrid.innerHTML = accessories
+    .slice(0, 6)
+    .map((product) => createProductCardHTML(product))
+    .join("");
+}
+
+function renderRecentlyViewed() {
+  if (!recentlyViewedGrid) return;
+
+  if (!recentlyViewed.length) {
+    recentlyViewedGrid.innerHTML =
+      '<div class="empty-state-card"><strong>No recently viewed pieces yet.</strong><p>Open any product to build a personal shortlist here.</p></div>';
+    return;
+  }
+
+  recentlyViewedGrid.innerHTML = recentlyViewed
+    .map((id) => products.find((product) => product.id === id))
+    .filter(Boolean)
+    .map((product) => createProductCardHTML(product))
+    .join("");
+}
+
+function trackRecentlyViewed(productId) {
+  recentlyViewed = [productId, ...recentlyViewed.filter((id) => id !== productId)]
+    .slice(0, 6);
+  saveState();
+  renderRecentlyViewed();
+}
+
+function chooseOccasion(label, filter, fabric, palette, size) {
+  selectStyleProfile(fabric, palette, size);
+  filterProducts(filter);
+  showToast(`${label} picks are ready below.`);
+}
+
+function selectStyleProfile(fabric, palette, size) {
+  styleProfile = {
+    fabric,
+    palette,
+    size,
+  };
+
+  saveState();
+  syncUserUI();
+  renderRecommendations();
+  showToast(`${fabric} styles are now leading your recommendations.`);
 }
 
 function createProductCardHTML(product) {
@@ -105,6 +196,7 @@ function openProductDetail(id) {
   if (!product) return;
 
   currentDetailProduct = product;
+  trackRecentlyViewed(id);
 
   document.getElementById("detail-image").src = product.image;
   document.getElementById("detail-name").textContent = product.name;
@@ -193,7 +285,7 @@ function handleSearch(event) {
 
   if (results.length === 0) {
     searchResultsContainer.innerHTML =
-      '<p style="text-align:center; color:#999; margin-top:20px;">No matches found 😢</p>';
+      '<p style="text-align:center; color:#999; margin-top:20px;">No matches found.</p>';
   } else {
     searchResultsContainer.innerHTML = results
       .map(
@@ -214,11 +306,17 @@ function handleSearch(event) {
 
 // Init
 function init() {
-  renderProducts(products);
-  updateUI();
+  if (hasInitialized) return;
+  hasInitialized = true;
 
-  // Page Routing based on filename
-  // We already moved generic initialization here, but pages load this.
+  loadState();
+  syncUserUI();
+  updateUI();
+  renderFeaturedProducts();
+  renderArrivalProducts();
+  renderAccessoryProducts();
+  renderRecentlyViewed();
+
   const path = window.location.pathname;
   if (path.includes("shoes.html")) {
     filterProducts("Shoes");
@@ -229,5 +327,4 @@ function init() {
   }
 }
 
-window.onload = init;
 document.addEventListener("DOMContentLoaded", init);

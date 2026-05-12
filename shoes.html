@@ -28,6 +28,7 @@
     <script defer src="js/utils.js"></script>
     <script defer src="js/cart.js"></script>
     <script defer src="js/auth.js"></script>
+    <script defer src="js/assistant.js"></script>
     <script defer src="js/app.js"></script>
   </head>
   <body>
@@ -36,16 +37,14 @@
       <div class="container nav-content">
         <a
           href="#"
-          class="logo"
+          class="logo brand-lockup"
           onclick="showHomeView()"
-          style="display: flex; align-items: center; gap: 10px"
         >
-          <img
-            src="assets/logo.jpg"
-            alt="Luxe Janelle"
-            style="height: 50px; border-radius: 10px"
-          />
-          <span>luxe_janelle</span>
+          <img src="assets/logo.jpg" alt="Luxe Janelle" class="logo-mark" />
+          <span class="logo-copy">
+            <span class="logo-name">Luxe Janelle</span>
+            <span class="logo-tagline">African Occasion Edit</span>
+          </span>
         </a>
 
         <ul class="nav-links">
@@ -85,30 +84,30 @@
           <div class="hero-wrapper">
             <div class="hero-content">
               <span>✨ Discover The Collection</span>
-              <h1>Explore African <br />Dresses.</h1>
+              <span class="hero-kicker">Shoe Collection</span>
+              <h1>Finish the outfit with sharper shoe choices.</h1>
               <p>
-                A curated blend of Ankara, Aso-Oke, and modern Afro-fusion
-                styles. Celebrate culture with every stitch.
+                Browse heels, statement pumps, and occasion-ready pairs with real
+                shoe imagery instead of recycled dress placeholders.
               </p>
-              <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+              <a href="#shop" class="btn btn-primary">Shop the Shoe Edit</a>
             </div>
 
             <!-- New Hero Composition -->
             <div class="hero-composition">
-              <!-- Use different placeholder images or the same one if limited -->
               <img
-                src="assets/product-2.png"
-                alt="African Dress Back"
+                src="assets/editorial/shoes-heels.jpg"
+                alt="Neutral heel pair"
                 class="hero-img hero-img-1"
               />
               <img
-                src="assets/product-1.png"
-                alt="African Dress Front"
+                src="assets/editorial/shoes-gold.jpg"
+                alt="Gold occasion heels"
                 class="hero-img hero-img-2"
               />
               <img
-                src="assets/product-3.png"
-                alt="African Dress Side"
+                src="assets/editorial/shoes-black.jpg"
+                alt="Black dress shoes"
                 class="hero-img hero-img-3"
               />
               <div class="hero-blob"></div>
@@ -195,7 +194,7 @@
           <div class="profile-info">
             <h2 id="profile-name">Hello, Sunshine!</h2>
             <!-- User name will be dynamic in backend -->
-            <p>Member since 2024</p>
+            <p id="profile-member-since">Member since 2024</p>
           </div>
           <button
             class="btn btn-secondary"
@@ -241,6 +240,7 @@
             </button>
             <button
               class="btn btn-secondary"
+              onclick="focusOrderHistory()"
               style="
                 width: 100%;
                 margin-top: 10px;
@@ -251,6 +251,14 @@
             >
               View Order History
             </button>
+          </div>
+          <div class="dashboard-card">
+            <h3>Recent Orders</h3>
+            <div id="order-history-list">
+              <p style="color: #777; margin: 0">
+                No orders yet. Complete checkout to see your purchases here.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -263,20 +271,14 @@
         <div class="footer-col">
           <a
             href="#"
-            class="logo"
-            style="
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              margin-bottom: 15px;
-            "
+            class="logo brand-lockup"
+            style="margin-bottom: 15px"
           >
-            <img
-              src="assets/logo.jpg"
-              alt="Luxe Janelle"
-              style="height: 60px; border-radius: 10px"
-            />
-            <span>luxe_janelle</span>
+            <img src="assets/logo.jpg" alt="Luxe Janelle" class="logo-mark" />
+            <span class="logo-copy">
+              <span class="logo-name">Luxe Janelle</span>
+              <span class="logo-tagline">African Occasion Edit</span>
+            </span>
           </a>
           <p style="color: #666; font-size: 0.95rem; margin-bottom: 20px">
             Celebrating African culture through contemporary design. Bold.
@@ -368,7 +370,7 @@
           <span>Total</span>
           <span id="cart-total">$0.00</span>
         </div>
-        <button class="btn btn-primary" style="width: 100%">
+        <button class="btn btn-primary" style="width: 100%" onclick="handleCheckout()">
           Checkout Now
         </button>
       </div>
@@ -404,12 +406,22 @@
             required
             class="input-field"
           />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            class="input-field"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Log In
           </button>
@@ -443,12 +455,38 @@
             required
             class="input-field"
           />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            class="input-field"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Create Account
           </button>
@@ -485,6 +523,80 @@
         <p style="text-align: center; color: #999; margin-top: 20px">
           Start typing to find cute dresses...
         </p>
+      </div>
+    </div>
+
+    <div class="modal assistant-modal" id="assistant-modal">
+      <div class="modal-header">
+        <h3>AI Shopping Assistant</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div id="assistant-messages" class="assistant-messages">
+        <div class="assistant-bubble assistant">
+          <p>Tell me what you need and I will suggest matching products instantly.</p>
+          <div class="assistant-prompt-list">
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need a dress for a wedding under ₦30000')">Wedding under ₦30k</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need an Ankara dress for brunch')">Ankara for brunch</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('Show me shoes for a party look')">Party shoes</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need a bag for an evening event')">Evening bag</button>
+          </div>
+        </div>
+      </div>
+      <form class="assistant-form" onsubmit="handleAssistantSubmit(event)">
+        <input
+          type="text"
+          id="assistant-input"
+          class="input-field"
+          placeholder="Example: I need a dress for a wedding under ₦30000"
+        />
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+    </div>
+
+    <div class="modal support-modal" id="support-modal">
+      <div class="modal-header">
+        <h3>Live Support</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div class="support-grid">
+        <div class="support-panel">
+          <p class="support-copy">
+            Need help with sizing, delivery, styling, or your order? Start here and continue on WhatsApp for a faster reply.
+          </p>
+          <div class="support-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="openWhatsAppChat('Hello, I need help choosing a Luxe Janelle item.')"
+            >
+              Chat with us on WhatsApp
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="toggleAIShoppingAssistant()"
+            >
+              Ask AI Stylist First
+            </button>
+          </div>
+          <div class="support-quick-list">
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I need help with sizing.')">Sizing help</button>
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I want delivery information.')">Delivery info</button>
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I need help tracking my order.')">Track my order</button>
+          </div>
+        </div>
+        <form class="support-form" onsubmit="handleSupportRequest(event)">
+          <input type="text" placeholder="Your Name" class="input-field" />
+          <input type="email" placeholder="Email Address" class="input-field" />
+          <textarea
+            class="input-field support-textarea"
+            placeholder="Tell us what you need help with"
+            required
+          ></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Send To Support
+          </button>
+        </form>
       </div>
     </div>
 
@@ -556,6 +668,25 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <button class="assistant-fab" onclick="toggleAIShoppingAssistant()">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <span>AI Stylist</span>
+    </button>
+
+    <div class="support-dock">
+      <button class="support-fab" onclick="toggleSupportModal()">
+        <i class="fa-regular fa-comments"></i>
+        <span>Live Chat</span>
+      </button>
+      <button
+        class="whatsapp-fab"
+        onclick="openWhatsAppChat('Hello, I need help from Luxe Janelle.')"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </button>
     </div>
 
     <!-- Toast Container -->

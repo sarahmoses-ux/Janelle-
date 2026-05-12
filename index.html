@@ -28,6 +28,7 @@
     <script defer src="js/utils.js"></script>
     <script defer src="js/cart.js"></script>
     <script defer src="js/auth.js"></script>
+    <script defer src="js/assistant.js"></script>
     <script defer src="js/app.js"></script>
   </head>
   <body>
@@ -36,16 +37,14 @@
       <div class="container nav-content">
         <a
           href="#"
-          class="logo"
+          class="logo brand-lockup"
           onclick="showHomeView()"
-          style="display: flex; align-items: center; gap: 10px"
         >
-          <img
-            src="assets/logo.jpg"
-            alt="Luxe Janelle"
-            style="height: 50px; border-radius: 10px"
-          />
-          <span>luxe_janelle</span>
+          <img src="assets/logo.jpg" alt="Luxe Janelle" class="logo-mark" />
+          <span class="logo-copy">
+            <span class="logo-name">Luxe Janelle</span>
+            <span class="logo-tagline">African Occasion Edit</span>
+          </span>
         </a>
 
         <ul class="nav-links">
@@ -85,34 +84,170 @@
           <div class="hero-wrapper">
             <div class="hero-content">
               <span>✨ Discover The Collection</span>
-              <h1>Explore African <br />Dresses.</h1>
+              <span class="hero-kicker">Editorial Collection</span>
+              <h1>Shop a stronger African fashion story.</h1>
               <p>
-                A curated blend of Ankara, Aso-Oke, and modern Afro-fusion
-                styles. Celebrate culture with every stitch.
+                Statement dresses, elevated heels, and sculpted bags arranged
+                like a polished campaign edit instead of a crowded catalog.
               </p>
-              <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+              <div class="cta-row" style="display: flex; gap: 15px; flex-wrap: wrap">
+                <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+                <a href="#style-concierge" class="btn btn-secondary"
+                  >Build My Style Edit</a
+                >
+              </div>
             </div>
 
             <!-- New Hero Composition -->
             <div class="hero-composition">
-              <!-- Use different placeholder images or the same one if limited -->
               <img
-                src="assets/product-2.png"
-                alt="African Dress Back"
+                src="assets/editorial/dress-side.jpg"
+                alt="Editorial African fashion portrait"
                 class="hero-img hero-img-1"
               />
               <img
-                src="assets/product-1.png"
-                alt="African Dress Front"
+                src="assets/editorial/dress-hero.jpg"
+                alt="African fashion hero look"
                 class="hero-img hero-img-2"
               />
               <img
-                src="assets/product-3.png"
-                alt="African Dress Side"
+                src="assets/editorial/dress-evening.jpg"
+                alt="African fashion evening look"
                 class="hero-img hero-img-3"
               />
               <div class="hero-blob"></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 10px; padding-bottom: 30px">
+        <div class="container">
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>48h Dispatch</strong>
+              <p>Selected ready-to-ship looks leave our studio in two days.</p>
+            </div>
+            <div class="trust-item">
+              <strong>Custom-Friendly</strong>
+              <p>Made-to-order sizing support for statement pieces and sets.</p>
+            </div>
+            <div class="trust-item">
+              <strong>Global Delivery</strong>
+              <p>Tracked shipping with packaging designed for gifting.</p>
+            </div>
+            <div class="trust-item">
+              <strong>Fabric-Led Design</strong>
+              <p>Curated prints, woven textures, and bold color stories.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 20px">
+        <div class="container">
+          <div class="editorial-grid">
+            <div class="editorial-panel">
+              <span class="eyebrow">Why Luxe Janelle</span>
+              <h2>Designed for celebrations, soft entrances, and loud arrivals.</h2>
+              <p>
+                Luxe Janelle blends occasion dressing with easy daily glamour.
+                Our pieces are chosen for women who want color, shape, and cultural
+                confidence without losing comfort.
+              </p>
+              <div class="editorial-stats">
+                <div>
+                  <strong>40+</strong>
+                  <span>curated products</span>
+                </div>
+                <div>
+                  <strong>6</strong>
+                  <span>signature categories</span>
+                </div>
+                <div>
+                  <strong>Top Rated</strong>
+                  <span>for vibrant occasion wear</span>
+                </div>
+              </div>
+            </div>
+            <div class="editorial-panel soft">
+              <span class="eyebrow">Shop By Mood</span>
+              <div class="mood-list">
+                <button class="mood-chip" onclick="filterProducts('New')">
+                  Wedding Guest
+                </button>
+                <button class="mood-chip" onclick="filterProducts('Afro-Fusion')">
+                  City Glam
+                </button>
+                <button class="mood-chip" onclick="filterProducts('Adire')">
+                  Vacation Ease
+                </button>
+                <button class="mood-chip" onclick="filterProducts('Sale')">
+                  Under $120
+                </button>
+                <button class="mood-chip" onclick="window.location.href='bags.html'">
+                  Finish With Bags
+                </button>
+                <button class="mood-chip" onclick="window.location.href='shoes.html'">
+                  Complete The Look
+                </button>
+              </div>
+              <p class="panel-note">
+                Start with a mood, then let the collection narrow itself around it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-header" style="text-align: center; margin-bottom: 40px">
+            <h2>Curated Entry Points</h2>
+            <p style="color: #777">
+              Browse by actual style imagery so each category feels distinct at a glance.
+            </p>
+          </div>
+          <div class="visual-category-grid">
+            <article class="visual-category-card">
+              <img src="assets/editorial/dress-side.jpg" alt="Statement African dresses" />
+              <div class="visual-category-copy">
+                <span class="eyebrow">Statement Dresses</span>
+                <h3>Ankara, Adire, and Aso-Oke with real visual presence.</h3>
+                <p>
+                  Occasion-led silhouettes for weddings, birthdays, dinners, and standout entrances.
+                </p>
+                <div class="visual-category-actions">
+                  <a href="#shop" class="btn btn-primary">Browse Dresses</a>
+                </div>
+              </div>
+            </article>
+            <article class="visual-category-card">
+              <img src="assets/editorial/shoes-gold.jpg" alt="Fashion heels collection" />
+              <div class="visual-category-copy">
+                <span class="eyebrow">Shoes</span>
+                <h3>Heels and party-ready pairs that finish the look cleanly.</h3>
+                <p>
+                  Browse the shoe edit through real product imagery instead of text-only labels.
+                </p>
+                <div class="visual-category-actions">
+                  <a href="shoes.html" class="btn btn-secondary">Shop Shoes</a>
+                </div>
+              </div>
+            </article>
+            <article class="visual-category-card">
+              <img src="assets/editorial/bag-red.jpg" alt="Structured handbag collection" />
+              <div class="visual-category-copy">
+                <span class="eyebrow">Bags</span>
+                <h3>Structured bags, clutches, and polished finishing pieces.</h3>
+                <p>
+                  Real bag visuals give the accessory edit its own identity on both desktop and mobile.
+                </p>
+                <div class="visual-category-actions">
+                  <a href="bags.html" class="btn btn-secondary">Shop Bags</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -185,6 +320,282 @@
           </div>
         </div>
       </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-header" style="text-align: center; margin-bottom: 30px">
+            <span class="eyebrow">Editor Picks</span>
+            <h2>Featured Looks</h2>
+            <p style="color: #777">
+              A tighter edit of best sellers, premium pieces, and stand-out
+              occasion styles.
+            </p>
+          </div>
+          <div class="product-grid" id="featured-grid">
+            <!-- Featured items injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-header" style="text-align: center; margin-bottom: 30px">
+            <span class="eyebrow">Fresh Drop</span>
+            <h2>New Arrivals Worth The Scroll</h2>
+            <p style="color: #777">
+              Newness, trending pieces, and event-ready looks pulled into one running edit.
+            </p>
+          </div>
+          <div class="product-grid" id="arrivals-grid">
+            <!-- Arrival items injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="image-story-grid">
+            <article class="image-story-card tall">
+              <img src="assets/product-1.png" alt="Ankara editorial look" />
+              <div class="image-story-copy">
+                <span class="eyebrow">Lookbook</span>
+                <h3>Bright Ankara for high-energy entrances.</h3>
+                <p>Built for birthdays, brunches, and celebratory day events.</p>
+              </div>
+            </article>
+            <article class="image-story-card">
+              <img src="assets/product-2.png" alt="Adire editorial look" />
+              <div class="image-story-copy">
+                <span class="eyebrow">Soft Glam</span>
+                <h3>Adire textures with a calmer, richer finish.</h3>
+              </div>
+            </article>
+            <article class="image-story-card">
+              <img src="assets/product-3.png" alt="Aso-Oke editorial look" />
+              <div class="image-story-copy">
+                <span class="eyebrow">Occasion</span>
+                <h3>Aso-Oke and premium dressing for statement moments.</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="style-concierge">
+        <div class="container">
+          <div class="concierge-wrap">
+            <div class="concierge-copy">
+              <span class="eyebrow">Style Concierge</span>
+              <h2>Choose your mood and let the site personalize around it.</h2>
+              <p>
+                Pick the edit that feels closest to your wardrobe. Your dashboard
+                profile and recommendations will update instantly.
+              </p>
+            </div>
+            <div class="concierge-grid">
+              <button
+                class="concierge-card"
+                onclick="selectStyleProfile('Ankara', 'Warm (Orange, Gold)', 'US 8 (M)')"
+              >
+                <strong>Bold Daylight</strong>
+                <span>Ankara-focused, warm tones, brunch-to-party energy.</span>
+              </button>
+              <button
+                class="concierge-card"
+                onclick="selectStyleProfile('Adire', 'Cool (Blue, Teal)', 'US 10 (L)')"
+              >
+                <strong>Soft Coastal</strong>
+                <span>Adire textures, easy movement, elegant getaway dressing.</span>
+              </button>
+              <button
+                class="concierge-card"
+                onclick="selectStyleProfile('Afro-Fusion', 'Earthy (Olive, Sand)', 'US 12 (XL)')"
+              >
+                <strong>Modern Muse</strong>
+                <span>Afro-fusion cuts for a sharper city and event wardrobe.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="occasion-planner">
+            <div>
+              <span class="eyebrow">Occasion Finder</span>
+              <h2>Jump into a curated edit in one click.</h2>
+              <p>
+                Use these shortcuts to reshape the homepage around the event you are dressing for.
+              </p>
+            </div>
+            <div class="occasion-grid">
+              <button
+                class="occasion-card"
+                onclick="chooseOccasion('Wedding Guest', 'Aso-Oke', 'Aso-Oke', 'Luxe (Gold, Ivory)', 'US 8 (M)')"
+              >
+                <strong>Wedding Guest</strong>
+                <span>Premium woven looks and elevated styling cues.</span>
+              </button>
+              <button
+                class="occasion-card"
+                onclick="chooseOccasion('Weekend Brunch', 'Ankara', 'Ankara', 'Warm (Orange, Gold)', 'US 8 (M)')"
+              >
+                <strong>Weekend Brunch</strong>
+                <span>Confident daytime color with easy wearable silhouettes.</span>
+              </button>
+              <button
+                class="occasion-card"
+                onclick="chooseOccasion('Vacation Ease', 'Adire', 'Adire', 'Cool (Blue, Teal)', 'US 10 (L)')"
+              >
+                <strong>Vacation Ease</strong>
+                <span>Breezy, soft-flowing looks with lighter styling energy.</span>
+              </button>
+              <button
+                class="occasion-card"
+                onclick="chooseOccasion('Evening Glam', 'Afro-Fusion', 'Afro-Fusion', 'Earthy (Olive, Sand)', 'US 12 (XL)')"
+              >
+                <strong>Evening Glam</strong>
+                <span>Sharper cuts and richer finishes for after-dark dressing.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="process-layout">
+            <div class="process-copy">
+              <span class="eyebrow">Behind The Edit</span>
+              <h2>How a Luxe Janelle look comes together.</h2>
+              <p>
+                The site now guides people from discovery to styling to checkout.
+                This section fills in the brand story between product blocks and makes the
+                homepage feel more like a complete storefront experience.
+              </p>
+            </div>
+            <div class="process-steps">
+              <article class="process-step">
+                <strong>01. Discover</strong>
+                <p>Start with mood, fabric, or category and narrow the collection quickly.</p>
+              </article>
+              <article class="process-step">
+                <strong>02. Build The Look</strong>
+                <p>Mix dresses with shoes and bags directly from the same landing flow.</p>
+              </article>
+              <article class="process-step">
+                <strong>03. Save & Return</strong>
+                <p>Wishlist, cart, and profile state stay available after reload.</p>
+              </article>
+              <article class="process-step">
+                <strong>04. Checkout</strong>
+                <p>Place a demo order and see the order history immediately in the dashboard.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-header" style="text-align: center; margin-bottom: 30px">
+            <span class="eyebrow">Complete The Look</span>
+            <h2>Accessories Spotlight</h2>
+            <p style="color: #777">
+              Shoes and bags surfaced directly on the landing page for a longer, richer browse.
+            </p>
+          </div>
+          <div class="product-grid" id="accessory-grid">
+            <!-- Accessories injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 35px">
+            <span class="eyebrow">Customer Love</span>
+            <h2>What shoppers come back for</h2>
+          </div>
+          <div class="testimonial-grid">
+            <article class="testimonial-card">
+              <p>
+                “The colors were exactly as rich in person. I bought one dress and
+                came back for the matching bag the same week.”
+              </p>
+              <strong>Amara, Lagos</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>
+                “I used the wishlist for a wedding weekend and ended up checking out
+                two full looks. The site made that easy.”
+              </p>
+              <strong>Ella, London</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>
+                “The styles feel festive without looking costume-like. The silhouettes
+                are wearable and still look expensive.”
+              </p>
+              <strong>Nadine, Atlanta</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="journal-banner">
+            <div>
+              <span class="eyebrow">Style Notes</span>
+              <h2>More reasons to keep scrolling.</h2>
+            </div>
+            <p>
+              Outfit pairings, occasion dressing cues, and seasonal notes give the homepage
+              more editorial substance between shopping sections.
+            </p>
+          </div>
+          <div class="journal-grid">
+            <article class="journal-card">
+              <span class="eyebrow">Occasion Wear</span>
+              <h3>Wedding guest dressing without fading into the background.</h3>
+              <p>
+                Start with Adire or Aso-Oke, then finish with gold heels and a compact clutch.
+              </p>
+            </article>
+            <article class="journal-card">
+              <span class="eyebrow">Weekend Color</span>
+              <h3>How to wear bold Ankara prints during the day.</h3>
+              <p>
+                Keep the silhouette easy, add one statement accessory, and let the fabric do the work.
+              </p>
+            </article>
+            <article class="journal-card">
+              <span class="eyebrow">Travel Edit</span>
+              <h3>Pieces that move from airport, brunch, and evening dinner.</h3>
+              <p>
+                Afro-fusion dresses, sandals, and a crossbody bag build a low-stress packing list.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="section-header" style="text-align: center; margin-bottom: 30px">
+            <span class="eyebrow">Your Shortlist</span>
+            <h2>Recently Viewed</h2>
+            <p style="color: #777">
+              Products you open will appear here automatically so returning to them is easier.
+            </p>
+          </div>
+          <div class="product-grid" id="recently-viewed-grid">
+            <!-- Recently viewed items injected via JS -->
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Profile Dashboard View (Hidden by default) -->
@@ -195,7 +606,7 @@
           <div class="profile-info">
             <h2 id="profile-name">Hello, Sunshine!</h2>
             <!-- User name will be dynamic in backend -->
-            <p>Member since 2024</p>
+            <p id="profile-member-since">Member since 2024</p>
           </div>
           <button
             class="btn btn-secondary"
@@ -229,9 +640,9 @@
           <div class="dashboard-card">
             <h3>My Style Profile</h3>
             <ul class="style-list">
-              <li><span>Fave Fabric:</span> Ankara</li>
-              <li><span>Size:</span> US 8 (M)</li>
-              <li><span>Color Palette:</span> Warm (Orange, Gold)</li>
+              <li><span>Fave Fabric:</span> <span id="profile-fabric">Ankara</span></li>
+              <li><span>Size:</span> <span id="profile-size">US 8 (M)</span></li>
+              <li><span>Color Palette:</span> <span id="profile-palette">Warm (Orange, Gold)</span></li>
             </ul>
             <button
               class="btn btn-primary"
@@ -241,6 +652,7 @@
             </button>
             <button
               class="btn btn-secondary"
+              onclick="focusOrderHistory()"
               style="
                 width: 100%;
                 margin-top: 10px;
@@ -251,6 +663,14 @@
             >
               View Order History
             </button>
+          </div>
+          <div class="dashboard-card">
+            <h3>Recent Orders</h3>
+            <div id="order-history-list">
+              <p style="color: #777; margin: 0">
+                No orders yet. Complete checkout to see your purchases here.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -438,20 +858,14 @@
         <div class="footer-col">
           <a
             href="#"
-            class="logo"
-            style="
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              margin-bottom: 15px;
-            "
+            class="logo brand-lockup"
+            style="margin-bottom: 15px"
           >
-            <img
-              src="assets/logo.jpg"
-              alt="Luxe Janelle"
-              style="height: 60px; border-radius: 10px"
-            />
-            <span>luxe_janelle</span>
+            <img src="assets/logo.jpg" alt="Luxe Janelle" class="logo-mark" />
+            <span class="logo-copy">
+              <span class="logo-name">Luxe Janelle</span>
+              <span class="logo-tagline">African Occasion Edit</span>
+            </span>
           </a>
           <p style="color: #666; font-size: 0.95rem; margin-bottom: 20px">
             Celebrating African culture through contemporary design. Bold.
@@ -543,7 +957,7 @@
           <span>Total</span>
           <span id="cart-total">$0.00</span>
         </div>
-        <button class="btn btn-primary" style="width: 100%">
+        <button class="btn btn-primary" style="width: 100%" onclick="handleCheckout()">
           Checkout Now
         </button>
       </div>
@@ -579,12 +993,22 @@
             required
             class="input-field"
           />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            class="input-field"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Log In
           </button>
@@ -618,12 +1042,38 @@
             required
             class="input-field"
           />
-          <input
-            type="password"
-            placeholder="Password"
-            required
-            class="input-field"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="password-field">
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              required
+              class="input-field"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              onclick="togglePasswordVisibility(this)"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
           <button type="submit" class="btn btn-primary" style="width: 100%">
             Create Account
           </button>
@@ -660,6 +1110,80 @@
         <p style="text-align: center; color: #999; margin-top: 20px">
           Start typing to find luxe styles...
         </p>
+      </div>
+    </div>
+
+    <div class="modal assistant-modal" id="assistant-modal">
+      <div class="modal-header">
+        <h3>AI Shopping Assistant</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div id="assistant-messages" class="assistant-messages">
+        <div class="assistant-bubble assistant">
+          <p>Tell me what you need and I will suggest matching products instantly.</p>
+          <div class="assistant-prompt-list">
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need a dress for a wedding under ₦30000')">Wedding under ₦30k</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need an Ankara dress for brunch')">Ankara for brunch</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('Show me shoes for a party look')">Party shoes</button>
+            <button type="button" class="assistant-prompt" onclick="useAssistantPrompt('I need a bag for an evening event')">Evening bag</button>
+          </div>
+        </div>
+      </div>
+      <form class="assistant-form" onsubmit="handleAssistantSubmit(event)">
+        <input
+          type="text"
+          id="assistant-input"
+          class="input-field"
+          placeholder="Example: I need a dress for a wedding under ₦30000"
+        />
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+    </div>
+
+    <div class="modal support-modal" id="support-modal">
+      <div class="modal-header">
+        <h3>Live Support</h3>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div class="support-grid">
+        <div class="support-panel">
+          <p class="support-copy">
+            Need help with sizing, delivery, styling, or your order? Start here and continue on WhatsApp for a faster reply.
+          </p>
+          <div class="support-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="openWhatsAppChat('Hello, I need help choosing a Luxe Janelle item.')"
+            >
+              Chat with us on WhatsApp
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="toggleAIShoppingAssistant()"
+            >
+              Ask AI Stylist First
+            </button>
+          </div>
+          <div class="support-quick-list">
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I need help with sizing.')">Sizing help</button>
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I want delivery information.')">Delivery info</button>
+            <button type="button" class="assistant-prompt" onclick="openWhatsAppChat('Hello, I need help tracking my order.')">Track my order</button>
+          </div>
+        </div>
+        <form class="support-form" onsubmit="handleSupportRequest(event)">
+          <input type="text" placeholder="Your Name" class="input-field" />
+          <input type="email" placeholder="Email Address" class="input-field" />
+          <textarea
+            class="input-field support-textarea"
+            placeholder="Tell us what you need help with"
+            required
+          ></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Send To Support
+          </button>
+        </form>
       </div>
     </div>
 
@@ -731,6 +1255,25 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <button class="assistant-fab" onclick="toggleAIShoppingAssistant()">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <span>AI Stylist</span>
+    </button>
+
+    <div class="support-dock">
+      <button class="support-fab" onclick="toggleSupportModal()">
+        <i class="fa-regular fa-comments"></i>
+        <span>Live Chat</span>
+      </button>
+      <button
+        class="whatsapp-fab"
+        onclick="openWhatsAppChat('Hello, I need help from Luxe Janelle.')"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </button>
     </div>
 
     <!-- Toast Container -->
